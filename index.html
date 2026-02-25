@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel = "stylesheet" href = "css/styles.css">
+</head>
+<body>
+    
+    <!-- top navigation bar (section dispays logo and title at the top of the page)-->
+     <nav class = "navbar">
+        <div class = "logo">  <!-- container holding the logo image, which css makes sit next to the header using flexbox-->
+            <img src = "images/logo.png" alt = "Tweeter Logo"> 
+        </div>
+        <h1>Tweeter</h1>
+     </nav>
+
+    <!-- main content area (wraps everything in the center of the page)-->
+    <main class = "container">
+
+        <!--one parent card for input and sample tweet-->
+        <div class = "tweet-card"> 
+
+            <!-- photo holder (tweeter input card - white box where users type a new tweet, including profile-pic placeholder, textarea, charcter counter, tweet button) -->
+            <div class = "photo-holder">
+                <div class = "tweet-input-area"> <!-- containers wraps the profile-pic and textarea side by sode, css flexbox makes them appear on the same row -->
+                    <div class = "profile-pic"></div> <!-- gray circular placeholder for user's profile-pic -->
+                    
+                    <textarea id = "tweet-input" placeholder = "What's happening?"></textarea> <!-- textarea where user types tweet, id is used in js to count characters, enforce limit and enable/disable tweet button-->
+                </div>
+
+                    <!-- footer (holds character counter and tweet button)-->
+                    <div class = "tweet-footer">
+                        <span id = "char-count">160 characters remaining</span> <!-- updated dynamically using javascript-->
+                        <button id = "tweetBtn">Tweet</button> <!-- js is going to disable/enable this based on character limit-->
+                    </div>
+
+            </div>
+
+                <!-- sample posted tweet (section includes profile-pic, name, username timestap, text, interaction icons)-->
+                <div class = "posted-tweet">
+                    
+                    <div class = "tweet-content"> <!-- this wraps the profile picture and the rest of the tweet side by side -->
+
+                        <div class = "profile-pic-small"></div> <!-- smaller profile-pic placeholder-->
+
+                        <div class = "tweet-body"> <!-- this is gonna hold everything to the right of the profile picture (name, username..)-->
+
+                                <div class = "tweet-header"> <!-- header section of tweet, aligns profile-pic and user information horizontally -->
+                                        <div> <!-- container holding name and username -->
+                                            <strong>Valeria Martinez</strong> 
+                                            <span class = "username">@valeria.utrgv - 2hr</span>
+                                        </div>
+                                </div>
+
+                                <p>Hey, CSCI 3342 is fun!</p> <!-- sample tweet message-->
+
+                                <div class = "tweet-icons"> <!-- ineraction icons section, css spreads evenly and icons are styles gray and animate on hover-->
+                                    
+                                    <div class = "icon-group"> <!-- this groups the icon and its number together (wrap them so they stay align side by side)-->
+                                        <img src = "images/comment.png" alt = "Comment Icon">
+                                        <span class = "icon-count">7</span> <!-- the actual number-->
+                                    </div>
+
+                                    <img src = "images/retweet.png" alt = "Retweet Icon">
+
+                                                                        
+                                    <div class = "icon-group">
+                                        <img src = "images/heart.png" alt = "Heart Icon">
+                                        <span class = "icon-count">20</span>
+                                    </div>
+
+                                    <img src = "images/upload.png" alt = "Upload Icon">
+                                </div>
+                            </div>
+                        </div>
+                </div>
+            
+        </div>
+    </main>
+
+<script src = "js/script.js"></script>
+</body>
+</html>
+
+
+<!--
+    Part 1: HTML Requirements:
+        Create the page structure with two main components:
+            1. Top Navigation Bar. Include the Tweeter logo and the text “Tweeter”.
+            2. Main Content Area. Include:
+            a) A photo holder (a gray circle) to include profile’s picture.
+            b) An HTML textarea for entering messages
+            c) A button labeled “tweeet”.
+            d) A label that shows the number remaining characters in the messages
+            e) Provide a sample posted tweet including a photo holder, your name and
+            @username as well date/time information (boilerplate) and four icons:
+            comment, retweet, link and upload
+
+-->

@@ -1,0 +1,243 @@
+/* Part 2: CSS Styling Requirements:
+    • Use light blue tones and white backgrounds to style the application to
+    resemble Tweeter.
+    • Top navigation bar must occupy 100% viewport’s width
+    • Keep it clean with enough air between components. To do so, use proper
+    padding, margin and alignment
+    • Button must be rounded with hover and active states
+    • Make it responsive. Your design must be usable on large TVs, desktop,
+    tablets, and phones. You can use media queries, flex-box, css-grid or
+    bootstrap to accomplish this requirement. */
+
+* { /*global reset - removing default browsing space to make sizing easier*/
+    box-sizing: border-box; /* makes the width and height include padding and border*/
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif; /* default font*/
+}
+
+/* top tweeter header section */
+.navbar {
+    width: 100%; /* makes the navbar stretch across the entire screen*/
+    background-color: white;
+    color: #1DA1F2;
+    padding: 15px 0px; /* adds vertical space inside the navbar */
+    
+    display: flex; /* using flexbox to align the logo and title (this line activate flexbox by putting it on parent element*/ 
+    justify-content: center; /* centers the content horizontally */
+    align-items: center; /* makes items line up vertically in the middle = makes logo and text sit perfectly align */
+    gap: 10px; /* space between logo an text (cleaner than using margins)*/
+
+    border-bottom: 1px solid #ddd; /* a light line under the navbar */
+}
+
+h1 {
+    padding-right: 5px;
+}
+
+/* logo image - smaller*/
+.logo img {
+    width: 30px;
+}
+
+body {
+    background-color: #dae9f3c1; /* page background - making entire page light gray */
+}
+
+/* container - centers tweet content in middle of page*/
+.container {
+    max-width: 600px; /* prevents the content from getting too wide*/
+    margin: 40px auto; /* centers horizontally and adds top spacing */
+}
+
+/* tweet input card - the white box where users type tweets*/
+.photo-holder {
+    margin-bottom: 20px;
+}
+
+/* profile picture placeholder - gray circle rn */
+.profile-pic {
+    width: 60px;
+    height: 60px;
+    background: lightgray; /* gray circle */
+    border-radius: 50%; /* what makes it a circle */
+    margin-bottom: 10px;
+}
+
+/* smaller profile picture for posted tweets */
+.profile-pic-small {
+    width: 40px;
+    height: 40px;
+    background: lightgray;
+    border-radius: 50%;
+}
+
+/* 'What's happening?' */
+textarea {
+    width: 100%; /* makes the textarea fill avaliable width*/
+    height: 80px;
+    padding: 10px;
+    resize: none; /* prevents the user from dragging to resize */
+    border-radius: 8px;
+    border: 1px solid #ccc; /* light border around the input*/
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+/* section aligns character counter and tweet button */
+.tweet-footer {
+    display: flex;
+    justify-content: flex-end; /* pushes items to right*/
+    align-items: center;
+    gap: 15px; /* space between counter and button */
+}
+
+/* 'Tweet' button */
+button {
+    background-color: #1DA1F2;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px; /* makes button rounded */
+    font-weight: bold;
+    cursor: pointer; /* changes the mouse to pointer */
+    transition: 0.2s ease; /* smooth hover animation*/
+}
+
+/* darkens buttton slighly on hover*/
+button:hover {
+    background-color: #1991da;
+}
+
+/* makes the button shrink a little when clicked*/
+button:active {
+    transform: scale(0.95);
+}
+
+/* makes button gray and unclickable when diabled*/
+button:disabled {
+    background-color: gray;
+    cursor: not-allowed;
+}
+
+/* posted tweet card */
+.posted-tweet {
+    padding-top: 15px;
+    border-top: 1px solid #ddd; /* adds a line between tweets */
+}
+
+/* adds spacing around tweet text */
+.posted-tweet p {
+    margin: 10px 0;
+}
+
+/* aligns profile picture and username horizontally */
+.tweet-header{
+    display:flex; /* puts name and username on the same line */
+    gap: 10px; /* small space between name and username */
+    align-items: center; /* keeps them vertically aligned nicely */
+    margin-bottom: 3px;
+}
+
+
+/* styling the @username text */
+.username {
+    color: gray;
+    font-size: 14px;
+}
+
+/* comment, retweet, like, upload */
+.tweet-icons {
+    display:flex;
+    justify-content: space-between; /* spreads icons apart evenly */
+    margin-top: 10px;
+    padding: 0 40px;
+    color: gray;
+}
+
+/* making the icons smaller and gray */
+.tweet-icons img {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    
+    filter: grayscale(100%); /* this converts colored icons to gray */
+    opacity: 0.6; /* makes them slighly faded */
+}
+
+/* adds animation when hovering over icons */
+.tweet-icons img:hover {
+    transform: scale(1.2); /* this is a slight zoom effect */
+    opacity: 0.7;
+    transition: 0.2s ease;
+}
+
+/* align profile pic and textarea side by side */
+.tweet-input-area {
+    display: flex; /* puts the children side by side, makes them flexible in size, and aligns them nicely */
+    gap: 10px;
+}
+
+/* removed border line around textarea and focus outline when clicked */
+textarea {
+    flex: 1;
+    border: none;
+    outline: none;
+}
+
+
+.tweet-card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+
+/* this container holds the profile picture and tweet content side by side */
+.tweet-content {
+    display: flex; /* activating flexbox so its children sit next to each other  */
+    gap: 10px; /* adds space between the profile picture and the tweet text */
+}
+
+/* this section holds name, text, and icons stacled vertically */
+.tweet-body {
+    flex: 1; /* allows section to take up the remaing width next to the profile-pic */
+} 
+
+
+.tweet-body p {
+    margin: 0;
+    padding-bottom: 20px;
+}
+
+.heart, .comment {
+    width: 45px;
+    height: 20px;
+}
+
+.retweet {
+    opacity: 0.4;
+}
+
+.icon-group {
+    display: flex; /*puts the icon and number side by side*/
+    align-items: center; /*vertically aligns them*/
+    gap: 5px; /*adds space between the icon and numer*/
+}
+
+.icon-count {
+    font-size: 14px;
+    color: gray;
+}
+
+/* REPOSINSIVENESS - makes layout adjust for phones */
+@media (max-width: 600px) {
+
+    .container{ 
+        padding: 10px; /* adds spacing on small screens */
+    }
+
+    textarea {
+        height: 100px; /* makes textarea taller on phone */
+    }
+}
